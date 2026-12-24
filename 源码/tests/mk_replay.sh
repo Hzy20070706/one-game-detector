@@ -1,0 +1,2 @@
+cd "$(dirname "$0")/.."; P=build/o
+x86_64-w64-mingw32-g++-posix -O2 -std=c++20 -fpermissive -w -DUNICODE -D_UNICODE -DNOMINMAX -DWIN32_LEAN_AND_MEAN -D_WIN32_WINNT=0x0A00 -DNDEBUG -include third_party/mingw_compat.h tests/etl_replay.cpp $P/third_party_PresentData_*.o $P/src_win_present.cpp.o $P/src_win_kernel.cpp.o $P/src_core_meters.cpp.o -static -ltdh -ladvapi32 -lpsapi -o build/etl_replay.exe 2>&1 | grep -E "error|undefined" | head
